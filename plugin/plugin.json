@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "website-consultancy-skills",
+  "version": "1.1.0",
+  "description": "Turn approved client briefs into focused website reviews and task prompts.",
+  "author": {"name": "Iqram Ahmed", "url": "https://iqramahmed.com/"},
+  "homepage": "https://github.com/biju001/website-consultancy-skills",
+  "repository": "https://github.com/biju001/website-consultancy-skills",
+  "license": "MIT",
+  "keywords": ["website consultancy", "client intake", "competitor research", "UX review", "SEO"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Website Consultancy Skills",
+        "shortDescription": "Scope focused website reviews",
+        "longDescription": "For consultants, designers and small teams. Review supplied briefs, separate competitors from design references, choose a focused website review, and draft an evidence-led task prompt. This skills-only plugin uses Markdown guides. It has no external service or automated website crawler.",
+        "developerName": "Iqram Ahmed",
+        "category": "Productivity",
+        "capabilities": ["Client intake", "Website review planning", "Task prompt drafting"],
+        "websiteURL": "https://github.com/biju001/website-consultancy-skills",
+        "supportURL": "https://github.com/biju001/website-consultancy-skills/issues",
+        "defaultPrompt": [
+          "Read my approved brief and ask only the questions that affect the website review.",
+          "Separate these competitor websites from design references and propose a focused comparison.",
+          "Draft a prompt for a usability review of a fictional repair shop's booking journey."
+        ],
+        "brandColor": "#173653",
+        "brandColorDark": "#A8CDF2",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

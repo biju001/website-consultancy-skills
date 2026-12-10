@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Added one canonical Agent Skill, discoverable in the standard repository layout.
+- Rebuilt the four platform ZIPs from the same skill and added an OpenAI skills-only plugin candidate.
+- Added discoverability, distribution and portfolio launch documentation.
+
 ## 1.0.0
 
 - Added basic intake, document-first discovery, focused scope selection and prompt guidance.

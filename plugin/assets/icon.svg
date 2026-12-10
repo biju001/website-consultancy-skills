@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Website Consultancy Skills</title>
+  <rect width="128" height="128" rx="24" fill="#173653"/>
+  <rect x="20" y="26" width="88" height="76" rx="8" fill="none" stroke="#fff" stroke-width="6"/>
+  <path d="M20 47h88M33 37h3m7 0h3M39 70l8 8 15-17m8 14h20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

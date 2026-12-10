@@ -11,34 +11,32 @@ SETUP = {
     "claude": "Use Customize → Skills → Create skill → Upload a skill where available with code execution enabled. Otherwise extract the ZIP, paste SKILL.md instructions and use the three guides as Project Knowledge or chat references.",
     "codex": "Extract the top-level community-website-consultancy folder into your project's .agents/skills. Start a new turn and invoke the skill by name. This package contains Markdown only.",
 }
-INSTRUCTIONS = """# Community website consultancy
-
-Created by Iqram Ahmed. [Portfolio](https://iqramahmed.com/) · [LinkedIn](https://www.linkedin.com/in/iqramahmed/)
-
-Run the linked workflow for a scoped website consultancy task.
-Read [intake](INTAKE.md), [workflow](WORKFLOW.md) and [prompt guidance](PROMPTS.md)
-as needed. Read authorised documents before asking focused questions. Select only
-approved modules. Keep competitors and inspiration separate. Cite observations.
-Keep sensitive inputs local unless sharing has been approved.
-"""
+SKILL = ROOT / "skills" / NAME
 
 
 def build():
+    manifest = (SKILL / "SKILL.md").read_text()
+    instructions = manifest.split("---\n", 2)[2].lstrip()
     for platform, setup in SETUP.items():
-        files = {name: (ROOT / "guides" / name).read_text() for name in GUIDES}
+        files = {name: (SKILL / name).read_text() for name in GUIDES}
         files["SETUP.md"] = "# Setup\n\n" + setup + "\n\nReleased under MIT for original community materials. See LICENSE.\n"
         files["LICENSE"] = (ROOT / "LICENSE").read_text()
         files["THIRD_PARTY_NOTICES.md"] = (ROOT / "THIRD_PARTY_NOTICES.md").read_text()
         if platform == "chatgpt":
-            files["PROJECT_INSTRUCTIONS.md"] = INSTRUCTIONS
+            files["PROJECT_INSTRUCTIONS.md"] = instructions
         else:
-            files["SKILL.md"] = (
-                f"---\nname: {NAME}\ndescription: Guide basic website client intake and scoped review.\n---\n\n"
-                + INSTRUCTIONS
-            )
+            files["SKILL.md"] = manifest
         with ZipFile(ROOT / "packages" / f"{platform}.zip", "w", ZIP_DEFLATED) as archive:
             for name, content in sorted(files.items()):
                 archive.writestr(f"{NAME}/{name}", content)
+
+    with ZipFile(ROOT / "packages" / "openai-plugin.zip", "w", ZIP_DEFLATED) as archive:
+        archive.write(ROOT / "plugin/plugin.json", "plugin.json")
+        archive.write(ROOT / "plugin/assets/icon.svg", "assets/icon.svg")
+        for filename in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+            archive.write(ROOT / filename, filename)
+        for file in sorted(SKILL.glob("*.md")):
+            archive.write(file, f"skills/{NAME}/{file.name}")
 
 
 if __name__ == "__main__":

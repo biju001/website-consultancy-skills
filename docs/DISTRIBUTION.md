@@ -1,0 +1,17 @@
+# Distribution register
+
+Checked 10 December 2026. These are installation and submission routes. No new external listing was submitted.
+
+| Priority | Channel | Requirements and status |
+|---|---|---|
+| 1 | [Skills.sh](https://skills.sh/docs) | Public repo with a discoverable Agent Skill. The existing [skill detail](https://skills.sh/biju001/website-consultancy-skills/community-website-consultancy) responded with HTTP 200, while the repository landing URL returned 404 and the CLI found no skill in the current remote source. The candidate adds the standard layout. Recheck index, source install and badge after publishing. The official badge image is available and the README badge links to the working detail page. |
+| 1 | [ChatGPT and Codex Plugin Directory](https://developers.openai.com/plugins/deploy/submission) | Use the skills-only ZIP and verified developer identity. Complete portal scans and explicit submission approval. See [submission checklist](PLUGIN_SUBMISSION.md). |
+| 1 | [Claude Web](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [Claude Code](https://code.claude.com/docs/en/skills) | Web custom Skill ZIP with applicable code execution and account access. Claude Code can install the folder under project skills and invoke the skill. Direct distribution through GitHub is available after release. A marketplace submission is a separate decision and format. |
+| 1 | [Gemini Web](https://support.google.com/gemini/answer/17094296) and [Gemini CLI](https://geminicli.com/docs/cli/skills/) | Web upload or Markdown. Use an ordinary chat for native Skills. In CLI use a project skill installation and follow activation consent. Account and activation tests are pending. |
+| 1 | [Cursor via Skills CLI](https://www.skills.sh/docs/cli) | Install into a recognised project skill directory and invoke in Agent. Installer placement is distinct from application activation. The former Cursor skills documentation redirects to [Grok Agent Skills](https://docs.grok.com/build/agents-window/skills). Current Cursor-branded marketplace eligibility is unverified. |
+| 2 | [GitHub CLI Agent Skills](https://cli.github.com/manual/gh_skill_install) and [OpenCode](https://opencode.ai/docs/skills/) | Standard repository layout or copy the folder into a documented project skill directory. Local execution or activation remains unverified here. |
+| 2 | [SkillMD.ai](https://skillmd.ai/submit/) | Submit the public GitHub source URL. Confirm current sign-in and form requirements at submission. Candidate ready for review after the canonical skill is public. |
+| 2 | [Awesome Skills Directory](https://www.awesomeskills.dev/en/submit) | Submit the public repository or direct skill folder URL. Direct listing route documented. Submit only after approval. |
+| 2 | [SEO Harness](https://seoharness.com/submit/) | Public repo and inspectable skill that performs SEO or an adjacent marketing task. Pitch only the basic evidence-led search review. Editorial fit and inclusion remain pending. |
+| 3 | [SEO Skills catalogue](https://seoskills.sh/) | Relevant category to monitor. No public self-submission workflow verified. |
+| 3 | [Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills) | Use the [contribution rules](https://github.com/VoltAgent/awesome-agent-skills/blob/main/CONTRIBUTING.md). The list requires demonstrated community usage, a public working skill, an author-prefixed name and a description of ten words or fewer. Defer until real usage is documented. |
