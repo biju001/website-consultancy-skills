@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "website-consultancy-skills",
+  "displayName": "Website Consultancy Skills",
+  "version": "1.2.0",
+  "description": "Review client briefs, scope basic SEO and UX work, and draft task prompts with a reusable skill for website consultants and product designers.",
+  "logo": "plugin/assets/icon.svg",
+  "suggestedPrompts": [
+    "Read my approved brief and ask only questions that affect the website review.",
+    "Separate direct competitors, alternatives and design references in this list.",
+    "Draft a prompt for reviewing a fictional repair shop's booking journey."
+  ],
+  "author": {
+    "name": "Iqram Ahmed",
+    "url": "https://iqramahmed.com/"
+  },
+  "homepage": "https://github.com/biju001/website-consultancy-skills",
+  "repository": "https://github.com/biju001/website-consultancy-skills",
+  "license": "MIT",
+  "keywords": ["website consultancy", "client intake", "seo", "ux review"]
+}

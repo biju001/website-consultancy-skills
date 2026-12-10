@@ -45,6 +45,17 @@ gemini extensions install https://github.com/biju001/website-consultancy-skills 
 
 Review the install prompt, then restart Gemini CLI. Use `/skills list` to check for `community-website-consultancy` and ask Gemini to use it on an approved brief. The extension uses the existing skill and Markdown guides, with no MCP server or extension-specific credentials. It is free under MIT. Gemini CLI's normal sign-in and usage limits still apply. The `main` ref installs from the repository; the existing `gemini.zip` is for Gemini Web. [Gemini CLI extension guide](https://geminicli.com/docs/extensions/reference/)
 
+### Google Antigravity plugin
+
+Install directly from this GitHub repository using the Antigravity CLI:
+
+```sh
+agy plugin install https://github.com/biju001/website-consultancy-skills
+agy plugin list
+```
+
+Look for `website-consultancy-skills`, then invoke `/community-website-consultancy` in Antigravity with an approved brief. The plugin reuses the canonical Markdown skill and does not add MCP servers or hooks. [Official Antigravity plugin guide](https://antigravity.google/docs/plugins/)
+
 ## Frequently asked questions
 
 **Does it run a full site audit?** It helps scope a basic search or usability review and capture evidence. It does not crawl sites automatically, provide ranking data or replace a specialist audit.
