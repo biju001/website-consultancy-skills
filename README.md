@@ -1,6 +1,6 @@
 # Website Consultancy Skills for Client Discovery and Website Reviews
 
-[![Skills.sh](https://skills.sh/b/biju001/website-consultancy-skills)](https://skills.sh/biju001/website-consultancy-skills/community-website-consultancy)
+[View the canonical skill on GitHub](https://github.com/biju001/website-consultancy-skills/blob/main/skills/community-website-consultancy/SKILL.md)
 
 An MIT-licensed Agent Skill for consultants, product designers and small teams. Read a client brief, separate competitors from design references, scope a basic SEO or UX review and generate a task-specific prompt.
 
