@@ -37,6 +37,14 @@ Archive structures were checked offline. Signed-in web uploads and model-specifi
 
 Try the [fictional examples](examples/SCENARIOS.md). For contributions, open an issue or pull request with a fictional or public example and steps to verify the change. Test ZIP updates with `python3 tools/build_packages.py` and `python3 tools/verify.py`. Keep client documents and credentials out of submissions.
 
+### Gemini CLI extension
+
+```sh
+gemini extensions install https://github.com/biju001/website-consultancy-skills --ref=main
+```
+
+Review the install prompt, then restart Gemini CLI. Use `/skills list` to check for `community-website-consultancy` and ask Gemini to use it on an approved brief. The extension uses the existing skill and Markdown guides, with no MCP server or extension-specific credentials. It is free under MIT. Gemini CLI's normal sign-in and usage limits still apply. The `main` ref installs from the repository; the existing `gemini.zip` is for Gemini Web. [Gemini CLI extension guide](https://geminicli.com/docs/extensions/reference/)
+
 ## Frequently asked questions
 
 **Does it run a full site audit?** It helps scope a basic search or usability review and capture evidence. It does not crawl sites automatically, provide ranking data or replace a specialist audit.
