@@ -1,14 +1,14 @@
-# Website Consultancy Skills for Client Discovery and Website Reviews
+# Website Consultancy Skills for Digital Product Discovery
 
 [View the canonical skill on GitHub](https://github.com/biju001/website-consultancy-skills/blob/main/skills/community-website-consultancy/SKILL.md)
 
-An MIT-licensed Agent Skill for consultants, product designers and small teams. Read a client brief, separate competitors from design references, scope a basic SEO or UX review and generate a task-specific prompt.
+An MIT-licensed Agent Skill for consultants, product designers and small teams. Read a client brief, diagnose the underlying problem and scope a focused review for websites, mobile and web apps, SaaS, commerce, marketplaces, enterprise and internal systems, or hybrid products. Generate a task prompt and a lightweight deliverable with a manual handoff.
 
 ## Quick start
 
 1. Fill in the [client intake](skills/community-website-consultancy/INTAKE.md) and collect only the documents you are authorised to use.
 2. Follow the [document-first workflow](skills/community-website-consultancy/WORKFLOW.md) to extract requirements, resolve important unknowns and select relevant modules.
-3. Use the [prompt guide](skills/community-website-consultancy/PROMPTS.md) to create one task prompt for your chosen platform. Record evidence and uncertainty before recommending changes.
+3. Use the [prompt guide](skills/community-website-consultancy/PROMPTS.md) to reuse your consultant profile, choose one suitable platform, draft one approved task prompt and prepare a six-field handoff. Record evidence and uncertainty before recommending changes.
 
 ## Install
 
@@ -27,23 +27,36 @@ The command targets the GitHub repository. The v1.1.0 skill layout was tested ag
 | Claude | Upload the Skill ZIP if custom skills and code execution are available. Otherwise paste the guides or add them to Project Knowledge. |
 | Codex | Extract the top-level skill folder into your project's `.agents/skills/`. Start a new turn and invoke `$community-website-consultancy`. |
 
-Archive structures were checked offline. Signed-in web uploads and model-specific behaviour remain unverified. The Markdown route works as a copy-and-paste fallback. [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [Gemini Skills](https://support.google.com/gemini/answer/17094296) · [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+Archive structures passed offline verification, and the extracted Codex package was used in a signed-in fictional assessment. The web smoke tests below are owner-reported. They do not establish support for every plan or native route. The Markdown route works as a copy-and-paste fallback. [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [Gemini Skills](https://support.google.com/gemini/answer/17094296) · [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+## Candidate compatibility
+
+| Route | Smoke test |
+|---|---|
+| ChatGPT | Owner-reported PASS for mobile app UX. |
+| Gemini Web | Owner-reported PASS for checkout assessment, with a minor exclusion-wording issue. Confirm the exclusions before starting. If the interface requires individual uploads, paste the body of SKILL.md and upload INTAKE.md, WORKFLOW.md and PROMPTS.md. |
+| Codex | Independently verified from the extracted package. |
+| Claude native | Deferred. Use the Markdown fallback. |
+| Other native routes | Prior distribution evidence is documented. Current activation is unverified. |
 
 ## Practical use cases
 
 - Review booking friction on a small service website without expanding into a full SEO audit.
 - Compare direct competitors with dated evidence and keep design inspiration in a separate list.
-- Turn meeting notes and an existing brief into a first-pass navigation plan without repeating answered questions.
+- Review failed onboarding states in a mobile app using the existing brief and a small approved sample.
+- Map a staff or marketplace handoff with the relevant roles, exception and recovery checks.
 
 Try the [fictional examples](examples/SCENARIOS.md). For contributions, open an issue or pull request with a fictional or public example and steps to verify the change. Test ZIP updates with `python3 tools/build_packages.py` and `python3 tools/verify.py`. Keep client documents and credentials out of submissions.
 
-### Gemini CLI extension
+### Gemini CLI extension — legacy users only
+
+Google ended Gemini CLI service for individual Free, Pro and Ultra accounts on 18 June 2026. Use the Antigravity route for current individual Google agent access. Use the following command only if your account still has eligible legacy access. [Google migration notice](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
 
 ```sh
 gemini extensions install https://github.com/biju001/website-consultancy-skills --ref=main
 ```
 
-Review the install prompt, then restart Gemini CLI. Use `/skills list` to check for `community-website-consultancy` and ask Gemini to use it on an approved brief. The extension uses the existing skill and Markdown guides, with no MCP server or extension-specific credentials. It is free under MIT. Gemini CLI's normal sign-in and usage limits still apply. The `main` ref installs from the repository; the existing `gemini.zip` is for Gemini Web. [Gemini CLI extension guide](https://geminicli.com/docs/extensions/reference/)
+Review the install prompt, then restart Gemini CLI. Use `/skills list` to check for `community-website-consultancy` and ask Gemini to use it on an approved brief. The extension uses the existing skill and Markdown guides, with no MCP server or extension-specific credentials. It is free under MIT. The retained manifest preserves the legacy route. Current activation on a legacy account is unverified. The `main` ref installs from the repository; the existing `gemini.zip` is for Gemini Web. [Gemini CLI extension guide](https://geminicli.com/docs/extensions/reference/)
 
 ### Google Antigravity plugin
 

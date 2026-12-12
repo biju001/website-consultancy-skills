@@ -1,11 +1,13 @@
 # Basic client intake
 
-Answer what you know. Use Unknown where helpful.
+Use this as a reference checklist. Read supplied evidence first. When the brief is empty or blocked, ask one material question or group up to three if they unlock the same decision. Use interactive choices with an Unknown or free-text option if available. Use an ordinary question or a short Markdown form otherwise.
 
-- Client alias, existing website or no site
-- Business, audience, geography and primary objective
-- Current problem and reason for starting
-- Stage, budget range, deadline and preferred deliverable
+- Client alias, product name and authorised product link or artefact if available
+- Primary product type and secondary type if another product or surface materially affects the task
+- Industry, business or operating model, audience and market as separate fields
+- Project stage, business objective, primary user task and known success measure
+- Client request, observed problem, possible causes to verify and reason for starting
+- Budget or time limit, preferred deliverable, audience for the output and approved scope
 - Authorised documents, filenames and sharing limits
 - Technology or design preferences
 - Scope exclusions and approver
@@ -23,6 +25,8 @@ Add one URL per line with the substitute offered.
 Add one URL per line and explain what works or what does not.
 
 ## After reviewing documents
+
+If a source already answers a question, cite it and move on. Ask a focused follow-up for a conflict or missing detail only if it changes what to do. Keep possible causes as hypotheses. For a hybrid product, record the components and the dependency that brings them into scope.
 
 | Requirement | Source and location | Confirmed, preference, conflict or unknown | Follow-up |
 |---|---|---|---|

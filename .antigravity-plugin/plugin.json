@@ -3,10 +3,10 @@
   "name": "website-consultancy-skills",
   "displayName": "Website Consultancy Skills",
   "version": "1.2.0",
-  "description": "Review client briefs, scope basic SEO and UX work, and draft task prompts with a reusable skill for website consultants and product designers.",
+  "description": "Review client briefs, select focused website or digital product assessments, and draft evidence-led task prompts.",
   "logo": "plugin/assets/icon.svg",
   "suggestedPrompts": [
-    "Read my approved brief and ask only questions that affect the website review.",
+    "Read my approved brief and ask only questions that affect the product review.",
     "Separate direct competitors, alternatives and design references in this list.",
     "Draft a prompt for reviewing a fictional repair shop's booking journey."
   ],

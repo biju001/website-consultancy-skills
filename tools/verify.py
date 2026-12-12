@@ -4,10 +4,10 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-from build_packages import ROOT, NAME, GUIDES, SETUP, SKILL
+from build_packages import ROOT, NAME, GUIDES, SETUP, SKILL, SKILL_FILES
 
 PATTERN = re.compile(
-    rb"[/]Users[/]|imms\.org\.uk|BEGIN [A-Z ]*PRIVATE KEY|"
+    rb"[/]Users[/]|00[-]Master-Toolkit|03[-]Clients|Website[-]Consultancy-Public/|imms\.org\.uk|BEGIN [A-Z ]*PRIVATE KEY|"
     rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}|"
     rb"AKIA[A-Z0-9]{16}|sk-[A-Za-z0-9_-]{24,}", re.I
 )
@@ -29,6 +29,7 @@ def verify():
             scan(path.read_bytes(), path)
             if path.suffix == ".md":
                 links(path)
+    assert {p.name for p in SKILL.iterdir() if not p.name.startswith(".")} == set(SKILL_FILES)
     skill = (SKILL / "SKILL.md").read_text()
     header = skill.split("---\n", 2)[1]
     assert re.search(rf"(?m)^name: {NAME}$", header)
@@ -56,7 +57,7 @@ def verify():
         "assets/icon.svg": ROOT / "plugin/assets/icon.svg",
         "LICENSE": ROOT / "LICENSE",
         "THIRD_PARTY_NOTICES.md": ROOT / "THIRD_PARTY_NOTICES.md",
-        **{f"skills/{NAME}/{p.name}": p for p in SKILL.glob("*.md")},
+        **{f"skills/{NAME}/{name}": SKILL / name for name in SKILL_FILES},
     }
     with ZipFile(ROOT / "packages/openai-plugin.zip") as archive:
         assert set(archive.namelist()) == expected_paths.keys() and archive.testzip() is None
@@ -77,5 +78,43 @@ def verify():
         print("PASS OpenAI plugin: portable manifest, asset, source parity and archive scan")
 
 
+def check_adaptive_cases():
+    workflow = (SKILL / "WORKFLOW.md").read_text()
+    profile_section = workflow.split("## Product profiles", 1)[1].split("## Finish", 1)[0]
+    profiles = {
+        product: (question, evidence, output, qa)
+        for line in profile_section.splitlines() if line.startswith("| ") and not line.startswith("| Product |")
+        for product, question, evidence, output, qa in [line.strip("| ").split(" | ")]
+    }
+    scenarios = (ROOT / "examples/SCENARIOS.md").read_text()
+    primary_types = set()
+    for line in scenarios.splitlines():
+        if not line.startswith("| P") or line.startswith("| Product"):
+            continue
+        case, primary, secondary, _brief, question, evidence, output, qa = line.strip("| ").split(" | ")
+        primary_types.add(primary)
+        expected = profiles[primary]
+        secondary_expectation = expected if secondary == "—" else profiles[secondary]
+        assert question.casefold() in expected[0].casefold(), case
+        for cue, reference in zip((evidence, output, qa), secondary_expectation[1:]):
+            assert cue.casefold() in reference.casefold(), (case, cue)
+        print(f"PASS {case}: profile follow-up, evidence, deliverable and QA")
+
+    assert len(profiles) == 9 and primary_types == profiles.keys()
+    assert "Explicit public search requirement" in workflow
+    assert "Pre-sales work stays" in workflow
+    assert "cite it and move on" in (SKILL / "INTAKE.md").read_text()
+    prompts = (SKILL / "PROMPTS.md").read_text()
+    assert "Keep dated working notes separate from the approved client summary" in prompts
+    fields = (
+        "Scope and revision", "Fixed requirements", "Exclusions and prohibitions",
+        "Approved decisions", "Open questions and evidence gaps", "Progress and next action",
+    )
+    for field in fields:
+        assert f"- **{field}:**" in prompts, field
+    print("PASS six-field manual handoff contract")
+
+
 if __name__ == "__main__":
     verify()
+    check_adaptive_cases()

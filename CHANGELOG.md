@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — proposed
+
+- Added nine adaptive product profiles, including the hybrid route, with document-first discovery and scoped assessment.
+- Added Quick, Standard and Advanced modes, reusable consultant preferences, capability-aware prompts and a six-field handoff.
+- Rebuilt all five packages and documented individual Gemini file uploads, fallback routes and bounded smoke-test results.
+- Preserved MIT licensing, upstream attribution and existing distribution manifests.
+
 ## 1.1.0
 
 - Added one canonical Agent Skill, discoverable in the standard repository layout.
