@@ -84,3 +84,13 @@ See the [distribution register](docs/DISTRIBUTION.md) for Claude Code, Gemini CL
 Created by **Iqram Ahmed**, Product Designer & Digital Transformation Consultant and author of the original toolkit orchestration and the Community Edition. [Portfolio](https://iqramahmed.com/) · [LinkedIn](https://www.linkedin.com/in/iqramahmed/)
 
 The [MIT License](LICENSE) covers Iqram Ahmed's original Community Edition contributions. Personal and commercial use, modification and redistribution are permitted under its terms. Optional upstream skills retain their respective authorship and licences. [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+
+## Maintainer
+
+Maintained by Iqram Ahmed — Senior Product Designer
+& SaaS Consultant.
+
+- [Professional Portfolio](https://iqramahmed.com/)
+- [LinkedIn](https://www.linkedin.com/in/iqramahmed/)
+- [Digital Resources](https://iqramahmed.gumroad.com/)
